@@ -4,13 +4,13 @@ import css from "./NoteList.module.css";
 import type { Note } from "../../types/note";
 import { toast } from "react-hot-toast";
 
-interface Props {
+interface NoteListProps {
   notes?: Note[];
   isLoading: boolean;
   isError: boolean;
 }
 
-export default function NoteList({ notes, isLoading, isError }: Props) {
+export default function NoteList({ notes, isLoading, isError }: NoteListProps) {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({

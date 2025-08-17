@@ -1,13 +1,13 @@
 import ReactPaginate from "react-paginate";
 import css from "./Pagination.module.css";
 
-interface Props {
+interface PaginationProps {
   page: number;
   pageCount: number;
   onChange: (page: number) => void;
 }
 
-export default function Pagination({ page, pageCount, onChange }: Props) {
+export default function Pagination({ page, pageCount, onChange }: PaginationProps) {
   return (
     <ReactPaginate
       pageCount={pageCount}

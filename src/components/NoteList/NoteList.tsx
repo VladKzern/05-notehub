@@ -5,37 +5,31 @@ import type { Note } from "../../types/note";
 import { toast } from "react-hot-toast";
 
 interface NoteListProps {
-  notes?: Note[];
-  isLoading: boolean;
-  isError: boolean;
+  notes: Note[];
 }
 
-export default function NoteList({ notes, isLoading, isError }: NoteListProps) {
+export default function NoteList({ notes }: NoteListProps) {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
     mutationFn: deleteNote,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["notes"] });
+      toast.success("Note deleted successfully");
     },
     onError: () => {
       toast.error("Failed to delete note");
     },
   });
 
-  if (isError) {
-    toast.error("Error fetching notes");
-    return null;
-  }
-
-  if (!isLoading && (!notes || notes.length === 0)) {
+  if (notes.length === 0) {
     toast.error("No notes found for your search");
     return null;
   }
 
   return (
     <ul className={css.list}>
-      {notes?.map((note) => (
+      {notes.map((note) => (
         <li key={note.id} className={css.listItem}>
           <h2 className={css.title}>{note.title}</h2>
           <p className={css.content}>{note.content}</p>

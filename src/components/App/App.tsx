@@ -24,7 +24,7 @@ export default function App() {
     queryKey: ["notes", page, debouncedSearch],
     queryFn: () => fetchNotes(page, perPage, debouncedSearch),
     staleTime: 5000,
-    placeholderData: keepPreviousData,
+    placeholderData: keepPreviousData, 
   });
 
   const notes = useMemo(() => data?.notes ?? [], [data]);
@@ -54,9 +54,7 @@ export default function App() {
       {showLoader && <Loader />}
       {isError && <ErrorMessage />}
 
-      {notes.length > 0 && (
-        <NoteList notes={notes} isLoading={isLoading || isFetching} isError={isError} />
-      )}
+      {!isLoading && !isError && <NoteList notes={notes} />}
 
       {isModalOpen && (
         <Modal onClose={() => setIsModalOpen(false)}>
